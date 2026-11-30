@@ -21,6 +21,10 @@ AppModule reproduziu os quatro 404 antes da correção e passou depois, cobrindo
 lista pública vazia, exigência de autenticação, recusa de CUSTOMER e listagem
 por ADMIN. Os 19 testes de banners/composição, build e lint passaram. O upload e
 a exibição do novo banner ainda precisam ser confirmados no ambiente publicado.
+O deploy manual da API `4265ef1` terminou Live no Render. Após a publicação,
+`/health/ready` retornou 200, `/banners` retornou 200 com lista vazia e
+`/admin/banners` sem credenciais retornou 401, confirmando o registro das rotas e
+a manutenção da autenticação administrativa.
 
 ## Atualização em 26/11/2026
 
