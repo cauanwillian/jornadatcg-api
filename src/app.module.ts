@@ -13,6 +13,7 @@ import { AddressesModule } from './modules/addresses/addresses.module.js';
 import { ShipmentsModule } from './modules/shipments/shipments.module.js';
 import { HealthModule } from './modules/health/health.module.js';
 import { NotificationsModule } from './modules/notifications/notifications.module.js';
+import { BannersModule } from './modules/banners/banners.module.js';
 
 @Module({
   imports: [
@@ -28,6 +29,7 @@ import { NotificationsModule } from './modules/notifications/notifications.modul
     AddressesModule,
     ShipmentsModule,
     NotificationsModule,
+    BannersModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -1,5 +1,27 @@
 # Homologação da HIKARI IMPORTADOS
 
+## Atualização em 30/11/2026
+
+Após a publicação da correção, o usuário confirmou a pesquisa/importação da carta
+pelo painel e a criação do anúncio. Também confirmou o ajuste do estoque de duas
+para três unidades, a consulta ao histórico e a atualização no catálogo público.
+
+A evidência do navegador mostrou a carta Pikachu na seção Em destaque, com imagem,
+preço de R$ 20,00 e três unidades disponíveis. O usuário testou a inativação e
+reativação do anúncio e confirmou seu retorno ao catálogo. Uma consulta pública
+a `/catalog/featured` retornou 200 e confirmou Pikachu, preço 20.00, quantidade
+disponível 3 e `inStock: true`. O teste de gestão de banners é a próxima etapa;
+ainda não está validado no ambiente publicado.
+
+Ao abrir a gestão de banners, o painel exibiu Banner não encontrado. As consultas
+publicadas a `/banners` e `/admin/banners` confirmaram 404 (rotas ausentes).
+O módulo BannersModule existia e tinha testes isolados, mas não estava importado
+no AppModule. Foi adicionado à composição principal. Um novo teste HTTP com o
+AppModule reproduziu os quatro 404 antes da correção e passou depois, cobrindo
+lista pública vazia, exigência de autenticação, recusa de CUSTOMER e listagem
+por ADMIN. Os 19 testes de banners/composição, build e lint passaram. O upload e
+a exibição do novo banner ainda precisam ser confirmados no ambiente publicado.
+
 ## Atualização em 26/11/2026
 
 O usuário confirmou a recuperação de senha no ambiente publicado, incluindo a
