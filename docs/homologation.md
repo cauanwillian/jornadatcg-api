@@ -23,7 +23,19 @@ Build e lint passaram nos dois projetos. Passaram 56 testes de estoque na API e
 156 testes de catálogo, login e estoque no frontend. A conferência visual local
 cobriu catálogo, filtros, senha e os diálogos administrativos; para a grade foram
 usados dados de teste locais, sem operações administrativas no banco publicado.
-A publicação e a revisão do proprietário devem ser registradas separadamente.
+Os commits API `5994091` e site `1021ed3` foram enviados ao GitHub e publicados
+manualmente no Render, ambos com resultado Deploy succeeded / Live. Deploys:
+`dep-dc7lkpt9el5s7395q47g` (API) e `dep-dc7lktpksfps73doph2g` (site).
+
+Após a publicação, readiness e catálogo retornaram 200; estoque sem autenticação
+continuou retornando 401. O HTML exibiu o título Hikari Importados, e o JS
+`/assets/index-yZSMm9EK.js` e CSS `/assets/index-BaPK9fwK.css` retornaram 200.
+O navegador confirmou as cores sólidas, proporção 65:90, abreviação PT, textos
+novos, favicon da logo completa e alternância da senha no site publicado.
+A grade administrativa foi conferida localmente com dados de teste; a revisão
+autenticada em homologação fica para o proprietário. A nova tentativa de emular
+larguras móveis não foi aplicada pelo navegador, portanto essa revisão final de
+responsividade permanece pendente. Nenhum fluxo de produção foi ativado.
 
 ## Atualização em 30/11/2026
 
