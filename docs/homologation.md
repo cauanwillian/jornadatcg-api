@@ -1,5 +1,30 @@
 # Homologação da HIKARI IMPORTADOS
 
+## Ajustes da revisão do proprietário em 01/12/2026
+
+Aplicados os ajustes visuais solicitados: cabeçalho sem faixa superior, pesquisa
+simplificada, superfícies sólidas em vermelho #b2190b, preto e branco, controles
+azuis, filtros com tipografia do site, cartas na proporção 65:90, idioma abreviado
+e número ao lado do nome. O título passou a Hikari Importados e o favicon usa a
+logo completa existente. O banner padrão recebeu os novos textos, a seção de
+destaques passou a Favoritas Hikari e o login permite mostrar/ocultar a senha.
+
+Os diálogos administrativos foram ampliados. A visão de estoque agora organiza
+os anúncios em uma grade com fotos, preservando os saldos, ações e histórico.
+A API inclui as imagens já cadastradas na resposta de estoque; não há migration.
+O frontend aceita respostas antigas sem esses campos e trata imagens ausentes
+ou inválidas com uma indicação de indisponibilidade.
+
+O usuário decidiu deixar o filtro japonês da busca externa pendente. Não houve
+mudança de plano, provedor ou contratação. A disponibilidade de JP deve ser
+validada no plano contratado antes de oferecer esse filtro.
+
+Build e lint passaram nos dois projetos. Passaram 56 testes de estoque na API e
+156 testes de catálogo, login e estoque no frontend. A conferência visual local
+cobriu catálogo, filtros, senha e os diálogos administrativos; para a grade foram
+usados dados de teste locais, sem operações administrativas no banco publicado.
+A publicação e a revisão do proprietário devem ser registradas separadamente.
+
 ## Atualização em 30/11/2026
 
 Após a publicação da correção, o usuário confirmou a pesquisa/importação da carta
@@ -10,8 +35,7 @@ A evidência do navegador mostrou a carta Pikachu na seção Em destaque, com im
 preço de R$ 20,00 e três unidades disponíveis. O usuário testou a inativação e
 reativação do anúncio e confirmou seu retorno ao catálogo. Uma consulta pública
 a `/catalog/featured` retornou 200 e confirmou Pikachu, preço 20.00, quantidade
-disponível 3 e `inStock: true`. O teste de gestão de banners é a próxima etapa;
-ainda não está validado no ambiente publicado.
+disponível 3 e `inStock: true`.
 
 Ao abrir a gestão de banners, o painel exibiu Banner não encontrado. As consultas
 publicadas a `/banners` e `/admin/banners` confirmaram 404 (rotas ausentes).
@@ -19,12 +43,23 @@ O módulo BannersModule existia e tinha testes isolados, mas não estava importa
 no AppModule. Foi adicionado à composição principal. Um novo teste HTTP com o
 AppModule reproduziu os quatro 404 antes da correção e passou depois, cobrindo
 lista pública vazia, exigência de autenticação, recusa de CUSTOMER e listagem
-por ADMIN. Os 19 testes de banners/composição, build e lint passaram. O upload e
-a exibição do novo banner ainda precisam ser confirmados no ambiente publicado.
+por ADMIN. Os 19 testes de banners/composição, build e lint passaram.
 O deploy manual da API `4265ef1` terminou Live no Render. Após a publicação,
 `/health/ready` retornou 200, `/banners` retornou 200 com lista vazia e
 `/admin/banners` sem credenciais retornou 401, confirmando o registro das rotas e
 a manutenção da autenticação administrativa.
+
+O usuário enviou evidência do banner carregado na página inicial e confirmou o
+destino para o catálogo, a desativação e a reativação. Na consulta de encerramento,
+o banco isolado continha um banner, naquele momento inativo; a listagem pública
+retornou 200 com lista vazia, compatível com esse estado. O cadastro, a exibição,
+o link e o controle de visibilidade foram validados pelo usuário.
+
+No painel Pedidos e vendas, o usuário confirmou o pedido #2 pago de R$ 10,00,
+o frete separado e pago de R$ 10,57, o envio entregue com rastreio e a navegação
+Ver envio para a solicitação correspondente. O usuário também confirmou o
+histórico de notificações e os links para os detalhes de pedido/envio. A navegação
+no celular foi conferida pelo usuário antes da revisão visual do proprietário.
 
 ## Atualização em 26/11/2026
 
@@ -273,8 +308,9 @@ ambiente, revisar o cadastro de teste e usar contas controladas pela equipe.
 
 ## Roteiro de teste após publicar
 
-Todos os itens abaixo estão pendentes **no ambiente publicado**. Anotar o
-resultado, data e identificadores não sensíveis dos registros criados, sem tokens.
+O roteiro abaixo descreve as evidências esperadas. Os registros datados acima
+indicam as etapas já executadas no ambiente publicado e seus limites de validação.
+Anotar resultado, data e identificadores não sensíveis, sem tokens.
 
 | Fluxo               | Evidência esperada                                                                               |
 | ------------------- | ------------------------------------------------------------------------------------------------ |
